@@ -1771,6 +1771,10 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
   line-height: 1.3;
   color: var(--warm-white);
 }
+.spw-quote--long blockquote {
+  font-size: clamp(19px, 1.95vw, 25px);
+  line-height: 1.45;
+}
 .spw-cap {
   font-family: var(--font-ui);
   font-weight: 700;
@@ -1793,7 +1797,7 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
   visibility: visible;
   transition: opacity 1.6s ease, visibility 0s linear 0s;
 }
-.spw-rot-controls { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.spw-rot-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 2px; }
 .spw-rot-controls[hidden] { display: none; }
 .spw-rot-dot {
   width: 24px; height: 24px;
@@ -3491,13 +3495,29 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
               <blockquote>&ldquo;A beautiful occasion to honor a beautiful life. JSR&rdquo;</blockquote>
               <figcaption class="spw-cap">Jackie &amp; Tim Richards</figcaption>
             </figure>
+            <figure class="spw-quote spw-quote--long">
+              <blockquote>&ldquo;We lost Chandler too soon, and in a way no one could have prepared for. But a life like his is measured by everything he gave while he was here: the work that moved people, the laughter he left behind, the way he made ordinary moments feel bigger. Happy heavenly birthday Chandler!&rdquo;</blockquote>
+              <figcaption class="spw-cap">Michelle Terry</figcaption>
+            </figure>
             <figure class="spw-quote">
               <blockquote>&ldquo;Mr. and Mrs. Gayton,<br />LOVE how your son is being honored.<br />Much love,&rdquo;</blockquote>
               <figcaption class="spw-cap">Wanda Mozzone</figcaption>
             </figure>
+            <figure class="spw-quote spw-quote--long">
+              <blockquote>&ldquo;Chandler&rsquo;s character and values were contagious. We grew up accross the hill on 28th Ave and went to Fatima. He played sports as a kid with all our grade school guys. He had a major impact on our friend groups in the best possible way. Stand up kid and man.&rdquo;</blockquote>
+              <figcaption class="spw-cap">Lara Schultz (Mullins)</figcaption>
+            </figure>
             <figure class="spw-quote">
               <blockquote>&ldquo;With much love.&rdquo;</blockquote>
               <figcaption class="spw-cap">Tracie McGovern</figcaption>
+            </figure>
+            <figure class="spw-quote">
+              <blockquote>&ldquo;Wish we could attend this event. Will be thinking of Chandler and his community. Grateful to have known him.&rdquo;</blockquote>
+              <figcaption class="spw-cap">Beth Sobba</figcaption>
+            </figure>
+            <figure class="spw-quote">
+              <blockquote>&ldquo;Wonderful legacy for Chandler, to do good for others.<br />Much love to you all,&rdquo;</blockquote>
+              <figcaption class="spw-cap">Emily &amp; Elton Smith</figcaption>
             </figure>
             <figure class="spw-quote">
               <blockquote>&ldquo;With love!&rdquo;</blockquote>
@@ -3509,11 +3529,15 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             </figure>
           </div>
           <div class="spw-rot-controls" role="group" aria-label="Messages" hidden>
-            <button type="button" class="spw-rot-dot" aria-label="Message 1 of 5" aria-current="true"></button>
-            <button type="button" class="spw-rot-dot" aria-label="Message 2 of 5"></button>
-            <button type="button" class="spw-rot-dot" aria-label="Message 3 of 5"></button>
-            <button type="button" class="spw-rot-dot" aria-label="Message 4 of 5"></button>
-            <button type="button" class="spw-rot-dot" aria-label="Message 5 of 5"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 1 of 9" aria-current="true"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 2 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 3 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 4 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 5 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 6 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 7 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 8 of 9"></button>
+            <button type="button" class="spw-rot-dot" aria-label="Message 9 of 9"></button>
             <button type="button" class="spw-rot-pause">Pause</button>
           </div>
         </div>
