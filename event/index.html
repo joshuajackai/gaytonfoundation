@@ -1668,6 +1668,7 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
   color: var(--warm-white);
   text-wrap: balance;
 }
+.spw-names--top li { font-size: clamp(34px, 4.6vw, 66px); line-height: 1.06; }
 .spw-names--15k li { font-size: clamp(31px, 3.85vw, 55px); line-height: 1.1; }
 .spw-names--10k li { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.14; }
 .spw-names--5k li { font-size: clamp(25px, 2.5vw, 35px); line-height: 1.18; max-width: 17em; }
@@ -1712,13 +1713,14 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
   flex: none;
 }
 .spw-mq-set img { display: block; width: auto; }
-.spw-lg-4105 { height: clamp(53px, 6.3vw, 81px); }
+/* the 4105 digits sit in the lower part of the file under the thin propeller, so lift the mark to line the digits up with the other logos */
+.spw-lg-4105 { height: clamp(53px, 6.3vw, 81px); transform: translateY(-17%); }
 .spw-lg-40acres { height: clamp(48px, 5.7vw, 73px); }
-.spw-lg-7starcaviar { height: clamp(63px, 7.45vw, 96px); }
 .spw-lg-barlou { height: clamp(23px, 2.7vw, 35px); }
 .spw-lg-capita { height: clamp(30px, 3.6vw, 46px); }
 .spw-lg-checkpoint { height: clamp(20px, 2.4vw, 31px); }
-.spw-lg-dossier { height: clamp(30px, 3.6vw, 46px); }
+.spw-lg-butlervalet { height: clamp(28px, 3.35vw, 43px); }
+.spw-lg-geescott { height: clamp(38px, 4.5vw, 58px); }
 .spw-lg-fairmont { height: clamp(43px, 5.15vw, 66px); }
 .spw-lg-helijet { height: clamp(24px, 2.9vw, 37px); }
 .spw-lg-liveoak { height: clamp(39px, 4.7vw, 60px); }
@@ -3379,6 +3381,10 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
     <div class="spw-lead">
       <div class="spw-tier spw-tier--prog spw-tier--lead reveal" role="group" aria-labelledby="spw-underwriters">
         <h2 id="spw-underwriters" class="spw-tier-h">Underwriters</h2>
+        <ul class="spw-names spw-names--top">
+          <li class="spw-gilt">Carmen &amp; Carver Gayton</li>
+        </ul>
+        <span class="spw-orn" aria-hidden="true"></span>
         <ul class="spw-names spw-names--15k">
           <li class="spw-gilt">Dianne Ramsey</li>
         </ul>
@@ -3421,6 +3427,13 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       <div class="spw-tier spw-tier--prog reveal" role="group" aria-labelledby="spw-guests">
         <h2 id="spw-guests" class="spw-tier-h">Guests of Honor</h2>
         <div class="spw-row">
+          <ul class="spw-names spw-names--5k">
+            <li class="spw-gilt">Carmen &amp; Carver Gayton</li>
+            <li>Dianne &amp; Leonard Gayton</li>
+            <li>Lesa Sroufe</li>
+          </ul>
+        </div>
+        <div class="spw-row">
           <h3 class="spw-row-h">Cowhand</h3>
           <ul class="spw-names spw-names--5k">
             <li class="spw-gilt">Windermere Real Estate Services Company</li>
@@ -3435,6 +3448,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         <div class="spw-row">
           <h3 class="spw-row-h">Silver Buckle</h3>
           <ul class="spw-names spw-names--1000">
+            <li>Ashley Blevins</li>
             <li>Cecilia Carter &amp; Marvin Campbell</li>
             <li>Mary Kay Clunies-Ross</li>
             <li>Michelle Flowers Taylor</li>
@@ -3447,6 +3461,37 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         </div>
       </div>
 
+      <div class="spw-tier spw-tier--prog reveal" role="group" aria-labelledby="spw-thanks">
+        <h2 id="spw-thanks" class="spw-tier-h">Special Thanks</h2>
+        <div class="spw-row">
+          <h3 class="spw-row-h">Wine donated by</h3>
+          <ul class="spw-names spw-names--1000">
+            <li>Vicki Fabr&eacute;</li>
+            <li>Micki Flowers</li>
+            <li>Dana Frank</li>
+            <li>Wanda Herndon</li>
+          </ul>
+        </div>
+        <div class="spw-row">
+          <h3 class="spw-row-h">Cod donated by</h3>
+          <ul class="spw-names spw-names--1000">
+            <li>Alyse Brindle &amp; Baker Borgen</li>
+          </ul>
+        </div>
+        <div class="spw-row">
+          <h3 class="spw-row-h">Books donated by</h3>
+          <ul class="spw-names spw-names--1000">
+            <li>Carmen &amp; Carver Gayton</li>
+          </ul>
+        </div>
+        <div class="spw-row">
+          <h3 class="spw-row-h">Art piece donated by</h3>
+          <ul class="spw-names spw-names--1000">
+            <li>Barbara Earl Thomas</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="spw-tier reveal" role="group" aria-labelledby="spw-inkind">
         <h2 id="spw-inkind" class="spw-tier-h">In-Kind Sponsors</h2>
         <div class="spw-mq">
@@ -3455,13 +3500,14 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <li><img class="spw-lg-4105" src="/images/sponsors/4105.webp" width="242" height="162" alt="4105" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-barlou" src="/images/sponsors/barlou.webp" width="370" height="80" alt="BarLou Candles" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-40acres" src="/images/sponsors/40acres.webp" width="172" height="146" alt="40 Acres Blending Co." decoding="async" fetchpriority="low" /></li>
-            <li><img class="spw-lg-dossier" src="/images/sponsors/dossier.webp" width="313" height="92" alt="Dossier Wine Collective" decoding="async" fetchpriority="low" /></li>
+            <li><img class="spw-lg-geescott" src="/images/sponsors/geescott.webp" width="308" height="132" alt="Gee Scott" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-olesmoky" src="/images/sponsors/olesmoky.webp" width="192" height="116" alt="Ole Smoky Tennessee Moonshine" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-checkpoint" src="/images/sponsors/checkpoint.webp" width="363" height="62" alt="Checkpoint" decoding="async" fetchpriority="low" /></li>
-            <li><img class="spw-lg-7starcaviar" src="/images/sponsors/7starcaviar.webp" width="197" height="192" alt="7 Star Caviar" decoding="async" fetchpriority="low" /></li>
+            <li><img class="spw-lg-butlervalet" src="/images/sponsors/butlervalet.webp" width="397" height="110" alt="Butler Valet" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-helijet" src="/images/sponsors/helijet.webp" width="319" height="74" alt="Helijet" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-fairmont" src="/images/sponsors/fairmont.webp" width="345" height="132" alt="Fairmont Hotel Vancouver" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-liveoak" src="/images/sponsors/liveoak.webp" width="252" height="120" alt="Live Oak Audio Visual" decoding="async" fetchpriority="low" /></li>
+            <li><span class="spw-lg-word">Barbara Earl Thomas</span></li>
             <li><img class="spw-lg-capita" src="/images/sponsors/capita.webp" width="345" height="92" alt="Capita Snowboards" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-redmountain" src="/images/sponsors/redmountain.webp" width="260" height="152" alt="RED Mountain Resort" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-lilred" src="/images/sponsors/lilred.webp" width="399" height="128" alt="Lil Red Jamaican BBQ &amp; Soul Cuisine" decoding="async" fetchpriority="low" /></li>
@@ -3471,13 +3517,14 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <li><img class="spw-lg-4105" src="/images/sponsors/4105.webp" width="242" height="162" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-barlou" src="/images/sponsors/barlou.webp" width="370" height="80" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-40acres" src="/images/sponsors/40acres.webp" width="172" height="146" alt="" decoding="async" fetchpriority="low" /></li>
-            <li><img class="spw-lg-dossier" src="/images/sponsors/dossier.webp" width="313" height="92" alt="" decoding="async" fetchpriority="low" /></li>
+            <li><img class="spw-lg-geescott" src="/images/sponsors/geescott.webp" width="308" height="132" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-olesmoky" src="/images/sponsors/olesmoky.webp" width="192" height="116" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-checkpoint" src="/images/sponsors/checkpoint.webp" width="363" height="62" alt="" decoding="async" fetchpriority="low" /></li>
-            <li><img class="spw-lg-7starcaviar" src="/images/sponsors/7starcaviar.webp" width="197" height="192" alt="" decoding="async" fetchpriority="low" /></li>
+            <li><img class="spw-lg-butlervalet" src="/images/sponsors/butlervalet.webp" width="397" height="110" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-helijet" src="/images/sponsors/helijet.webp" width="319" height="74" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-fairmont" src="/images/sponsors/fairmont.webp" width="345" height="132" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-liveoak" src="/images/sponsors/liveoak.webp" width="252" height="120" alt="" decoding="async" fetchpriority="low" /></li>
+            <li><span class="spw-lg-word">Barbara Earl Thomas</span></li>
             <li><img class="spw-lg-capita" src="/images/sponsors/capita.webp" width="345" height="92" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-redmountain" src="/images/sponsors/redmountain.webp" width="260" height="152" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-lilred" src="/images/sponsors/lilred.webp" width="399" height="128" alt="" decoding="async" fetchpriority="low" /></li>
