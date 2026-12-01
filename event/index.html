@@ -223,8 +223,6 @@ main, header, footer { position: relative; z-index: 1; }
 .btn-ghost:hover { border-color: var(--glow-border); background: rgba(245,237,224,0.07); }
 
 .btn-sm { padding: 10px 18px; font-size: 11px; }
-/* Sales closed (Dec 1, 2026): same footprint as the button it replaces, muted, not clickable */
-.btn-closed { color: var(--text-muted); background: rgba(245,237,224,0.04); border-color: var(--hairline); cursor: default; box-shadow: none; }
 .btn-lg { padding: 18px 32px; font-size: 13px; }
 
 /* =========================================================
@@ -2151,7 +2149,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       <span class="cd-unit" data-u="m"><span class="cd-num">--</span><span class="cd-lab">min</span></span>
       <span class="cd-unit" data-u="s"><span class="cd-num">--</span><span class="cd-lab">sec</span></span>
     </span>
-    <a class="cd-link" href="#donate" data-lane="donate">Donate <span aria-hidden="true">&rarr;</span></a>
+    <a class="cd-link" href="#tickets">Reserve <span aria-hidden="true">&rarr;</span></a>
   </div>
   <button class="cd-close" type="button" aria-label="Dismiss countdown">&times;</button>
 </div>
@@ -2210,7 +2208,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       </ul>
     </nav>
 
-    <a href="#donate" data-lane="donate" class="btn btn-primary btn-sm btn-cta-mobile-hide">Donate <span aria-hidden="true">→</span></a>
+    <a href="#tickets" class="btn btn-primary btn-sm btn-cta-mobile-hide">Reserve <span aria-hidden="true">→</span></a>
 
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks" id="navToggle"><span></span></button>
   </div>
@@ -2239,7 +2237,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
     <p class="hero-sub">A celebratory fundraiser honoring the life and legacy of <em>Chandler Walker Gayton</em>, a seated dinner, raise the paddle, a dance floor open late, and the people who loved him.</p>
 
     <div class="hero-cta">
-      <a href="#donate" data-lane="donate" class="btn btn-primary btn-lg">Donate</a>
+      <a href="#tickets" class="btn btn-primary btn-lg">Reserve Your Place</a>
       <a href="#tickets" class="btn btn-ghost btn-lg">See Ticket Options</a>
     </div>
 
@@ -2293,7 +2291,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         <h2 id="tribute-heading">A life lived <em>wide open</em>, and the people he gathered.</h2>
         <p class="body">On December 5th, his family and closest friends are throwing the kind of evening Chandler would have thrown himself: boots, a seated dinner, raise the paddle, and a dance floor that stays open late. Every dollar raised will support the causes Chandler stood for, and the family carrying his memory forward.</p>
         <p class="body" style="color: var(--text-secondary); font-style: italic;">Come in Western black tie. Come ready to tell a story.</p>
-        <p class="body" style="margin-top: var(--space-4);"><a class="btn btn-primary btn-sm" href="#donate" data-lane="donate">Donate <span aria-hidden="true">→</span></a></p>
+        <p class="body" style="margin-top: var(--space-4);"><a class="btn btn-primary btn-sm" href="#tickets">Reserve your place <span aria-hidden="true">→</span></a></p>
       </div>
 
       <div class="about-stack" aria-hidden="true">
@@ -2407,7 +2405,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       <figcaption>Footage from a past gala at 4105. Trailer by Epoch Design Co.</figcaption>
     </figure>
 
-    <p class="venue-cta reveal"><a class="btn btn-primary btn-sm" href="#donate" data-lane="donate">Donate <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="venue-cta reveal"><a class="btn btn-primary btn-sm" href="#tickets">Reserve your place <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -2544,10 +2542,10 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
 <section id="tickets" aria-labelledby="tickets-heading">
   <div class="container">
     <div class="section-head reveal" style="text-align:center; margin-inline:auto;">
-      <p class="eyebrow" style="display:block;">Tickets &amp; Tables</p>
+      <p class="eyebrow" style="display:block;">Reserve Your Place</p>
       <h2 id="tickets-heading">Who&rsquo;s coming<br><em>on December 5?</em></h2>
       <p class="sub" style="margin-inline:auto;">Boots on the Ground is a seated dinner with assigned seating. Pick the one that sounds like you, then tick any levels you want to compare. Every guest gets dinner, the program, raise the paddle and the dance floor. The room holds 280, and December 5 is one night only.</p>
-      <p class="lane-cta-note sales-window" style="margin-inline:auto;">Ticket and table sales closed on November&nbsp;30. Already have tickets? Your QR codes are in your email.</p>
+      <p class="lane-cta-note sales-window" style="margin-inline:auto;">Tickets and tables are on sale through Friday, December&nbsp;4 at 9&nbsp;PM&nbsp;PST.</p>
     </div>
 
     <div class="reveal" data-pricing>
@@ -2578,9 +2576,9 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         <div class="how-box" role="note" aria-label="How it works">
           <p class="how-title">How it works</p>
           <ol class="how-steps">
-            <li><span class="how-n" aria-hidden="true">1</span><span class="how-t">Sales closed on November&nbsp;30.</span></li>
-            <li><span class="how-n" aria-hidden="true">2</span><span class="how-t">Already have tickets? Your QR codes are in your email, and you can add them to Apple Wallet.</span></li>
-            <li><span class="how-n" aria-hidden="true">3</span><span class="how-t">Still sending your guests&rsquo; names? Use the <a href="/event/guests/">guest names form</a>.</span></li>
+            <li><span class="how-n" aria-hidden="true">1</span><span class="how-t">Pick your tickets and how many.</span></li>
+            <li><span class="how-n" aria-hidden="true">2</span><span class="how-t">Checkout asks for your details, then a name and email for each seat, so every guest gets their own ticket. Don&rsquo;t know everyone yet? Tap &ldquo;Apply to all individual tickets&rdquo; to put your details on every seat, then choose &ldquo;I&rsquo;ll send my guests&rsquo; names by Nov&nbsp;30&rdquo; and <a href="/event/guests/">send us the names</a> later.</span></li>
+            <li><span class="how-n" aria-hidden="true">3</span><span class="how-t">Your tickets arrive by email with a QR code you can add to Apple Wallet.</span></li>
             <li><span class="how-n" aria-hidden="true">4</span><span class="how-t">On Saturday, December 5, doors open at 5&nbsp;PM at 4105 Airport Way S, Seattle. Western black tie, boots welcome. Show your QR code at registration to pick up your envelope with your drink tokens and paddle number. Wrangler tables use the express table, and Rancher and Trailblazer tables get white glove check&#8209;in.</span></li>
           </ol>
         </div>
@@ -2595,7 +2593,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>150</span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Boots, $150">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Get tickets, Boots, $150">Get tickets</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="boots" aria-label="Add Boots to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2647,7 +2645,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>250</span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Lasso, $250">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Get tickets, Lasso, $250">Get tickets</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="lasso" aria-label="Add Lasso to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2697,7 +2695,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>500</span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Saddle, $500">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Get tickets, Saddle, $500">Get tickets</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="saddle" aria-label="Add Saddle to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2750,7 +2748,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>1,000</span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Silver Buckle, $1,000">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Get tickets, Silver Buckle, $1,000">Get tickets</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="silverbuckle" aria-label="Add Silver Buckle to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2801,9 +2799,9 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         <div class="how-box" role="note" aria-label="How it works">
           <p class="how-title">How it works</p>
           <ol class="how-steps">
-            <li><span class="how-n" aria-hidden="true">1</span><span class="how-t">Sales closed on November&nbsp;30.</span></li>
-            <li><span class="how-n" aria-hidden="true">2</span><span class="how-t">Already have tickets? Your QR codes are in your email, and you can add them to Apple Wallet.</span></li>
-            <li><span class="how-n" aria-hidden="true">3</span><span class="how-t">Still sending your guests&rsquo; names? Use the <a href="/event/guests/">guest names form</a>.</span></li>
+            <li><span class="how-n" aria-hidden="true">1</span><span class="how-t">Pick your tickets and how many.</span></li>
+            <li><span class="how-n" aria-hidden="true">2</span><span class="how-t">Checkout asks for your details, then a name and email for each seat, so every guest gets their own ticket. Don&rsquo;t know everyone yet? Tap &ldquo;Apply to all individual tickets&rdquo; to put your details on every seat, then choose &ldquo;I&rsquo;ll send my guests&rsquo; names by Nov&nbsp;30&rdquo; and <a href="/event/guests/">send us the names</a> later.</span></li>
+            <li><span class="how-n" aria-hidden="true">3</span><span class="how-t">Your tickets arrive by email with a QR code you can add to Apple Wallet.</span></li>
             <li><span class="how-n" aria-hidden="true">4</span><span class="how-t">On Saturday, December 5, doors open at 5&nbsp;PM at 4105 Airport Way S, Seattle. Western black tie, boots welcome. Show your QR code at registration to pick up your envelope with your drink tokens and paddle number. Wrangler tables use the express table, and Rancher and Trailblazer tables get white glove check&#8209;in.</span></li>
           </ol>
         </div>
@@ -2819,7 +2817,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>2,500<span class="per">$500 a seat</span></span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Chandler&rsquo;s Roping Partner, $2,500">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Reserve a table, Chandler&rsquo;s Roping Partner, $2,500">Reserve a table</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="roping" aria-label="Add Chandler's Roping Partner to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2876,7 +2874,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>5,000<span class="per">$500 a seat</span></span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Cowhand, $5,000">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Reserve a table, Cowhand, $5,000">Reserve a table</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="cowhand" aria-label="Add Cowhand to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2933,7 +2931,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>10,000<span class="per">$1,000 a seat</span></span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Wrangler, $10,000">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Reserve a table, Wrangler, $10,000">Reserve a table</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="wrangler" aria-label="Add Wrangler to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -2990,7 +2988,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>15,000<span class="per">$1,500 a seat</span></span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Rancher, $15,000">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Reserve a table, Rancher, $15,000">Reserve a table</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="rancher" aria-label="Add Rancher to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -3046,7 +3044,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <span class="price-amt"><sup>$</sup>25,000<span class="per">$2,500 a seat</span></span>
             <span class="price-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="price-go"><span class="btn btn-sm btn-closed" aria-label="Sales closed, Trailblazer, $25,000">Sales closed</span></div>
+          <div class="price-go"><a href="https://givebutter.com/c/boots-on-the-ground-an-evening-of-legacy-jqr2qv" data-gb-account="gKsqg0slZwD4ztrh" data-gb-campaign="JQR2QV" class="btn btn-primary btn-sm" aria-label="Reserve a table, Trailblazer, $25,000">Reserve a table</a></div>
           <button class="cmp-btn" type="button" aria-pressed="false" data-cmp="trailblazer" aria-label="Add Trailblazer to comparison">
             <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Compare</span>
           </button>
@@ -3173,7 +3171,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
         <p class="eyebrow">Hosts &amp; Honorees</p>
         <h2 id="hosts-heading">The voices <em>holding the room.</em></h2>
       </div>
-      <a href="#donate" data-lane="donate" class="btn btn-ghost btn-sm">Donate <span aria-hidden="true">&rarr;</span></a>
+      <a href="#tickets" class="btn btn-ghost btn-sm">Reserve your place <span aria-hidden="true">&rarr;</span></a>
     </div>
 
     <div class="hosts-grid reveal">
@@ -3592,7 +3590,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       </div>
     </div>
 
-    <p class="sponsors-note reveal">Table sponsorships closed on November 30. Every sponsor is recognized here, in the digital and printed programs, and from the stage on December 5. Can&rsquo;t attend? <a href="#give-instead" data-lane="underwrite">Underwrite the night instead</a>: any amount, fully tax-deductible.</p>
+    <p class="sponsors-note reveal">Sponsorships from Chandler&rsquo;s Roping Partner to Trailblazer are open for the evening, and every sponsor is recognized here, in the digital and printed programs, and from the stage on December 5. Can&rsquo;t attend? <a href="#give-instead" data-lane="underwrite">Underwrite the night instead</a>: any amount, fully tax-deductible, recognized alongside our sponsors at the same level.</p>
 
     <div class="sponsor-cta reveal">
       <a href="#tickets" data-lane="packages" class="btn btn-primary btn-lg">See Sponsorship Levels <span aria-hidden="true">→</span></a>
@@ -3647,7 +3645,7 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
       <div class="footer-col footer-col--take">
         <h4>Take Part</h4>
         <ul>
-          <li><a href="#tickets">Ticket Options</a></li>
+          <li><a href="#tickets">Reserve Your Place</a></li>
           <li><a href="#sponsor">Sponsor the Night</a></li>
           <li><a href="#give-instead" data-lane="underwrite">Underwrite the Evening</a></li>
           <li><a href="#donate" data-lane="donate">Donate Without Attending</a></li>
@@ -4380,7 +4378,7 @@ main { overflow-x: clip; }
 @media (max-width: 360px) { .sticky-reserve .btn { padding-left: 16px; padding-right: 16px; } }
 @media (max-width: 880px) { .sticky-reserve { display: block; } }
 </style>
-<div class="sticky-reserve" id="stickyReserve"><a href="#donate" data-lane="donate" class="btn btn-primary btn-lg">Donate &middot; Dec 5</a></div>
+<div class="sticky-reserve" id="stickyReserve"><a href="#tickets" class="btn btn-primary btn-lg">Reserve Your Place &middot; Dec 5</a></div>
 <script>
 
 (function(){
