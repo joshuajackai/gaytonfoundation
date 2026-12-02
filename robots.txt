@@ -1,0 +1,8 @@
+# Site rules for gaytonfoundation.org.
+# Cloudflare adds its managed AI-crawler rules above these lines; change those in the
+# Cloudflare dashboard (AI Crawl Control), not here.
+User-agent: *
+Allow: /
+Disallow: /event/guests/
+
+Sitemap: https://gaytonfoundation.org/sitemap.xml
