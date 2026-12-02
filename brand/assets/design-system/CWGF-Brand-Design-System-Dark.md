@@ -325,7 +325,7 @@ The relationship label (Mother, Father, Close Friend) sits above the name; the t
 |---|---|---|---|
 | Carver Gayton | Father | Honorary Chair | https://gaytonfoundation.org/images/carver-gayton.jpg |
 | Daisy Walker | Grandmother | Honorary Chair | https://gaytonfoundation.org/images/prototype/daisy-walker.jpg |
-| Dianne Ramsey Gayton | Aunt | Honorary Chair | No photo yet: initials medallion "DG" |
+| Diane Ramsey Gayton | Aunt | Honorary Chair | No photo yet: initials medallion "DG" |
 
 **Executive Committee** (the wider circle that helps plan and carry the work)
 
