@@ -1798,6 +1798,32 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
 .spw-lg-tuxedos { height: clamp(29px, 3.45vw, 44px); }
 .spw-lg-aqua { height: clamp(38px, 4.5vw, 58px); }
 .spw-lg-canlis { height: clamp(22px, 2.65vw, 34px); }
+/* raise the paddle thank-you: the same marquee, carrying names instead of logos.
+   It runs the opposite way to the in-kind logos above it so the two strips read as separate.
+   Names are in alphabetical order by last name; amounts are never shown. */
+.spw-mq--names .spw-mq-track { animation-duration: 165s; animation-direction: reverse; }
+/* the headline wraps to two lines on phones; the side rules would float away from it there, so drop them */
+@media (max-width: 599px) { #spw-paddle::before, #spw-paddle::after { display: none; } }
+.spw-mq--names .spw-mq-set li {
+  display: flex;
+  align-items: center;
+  gap: var(--mq-gap);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--warm-white);
+}
+.spw-mq--names .spw-mq-set li::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--champagne);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
 @keyframes spw-mq { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .spw-mq { -webkit-mask-image: none; mask-image: none; }
@@ -1805,6 +1831,8 @@ section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
   .spw-mq-set { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; padding: 0; gap: 28px 44px; }
   .spw-mq-set[aria-hidden="true"] { display: none; }
   .spw-lg-word { white-space: normal; text-align: center; line-height: 1.15; }
+  .spw-mq--names .spw-mq-set { gap: 14px 36px; }
+  .spw-mq--names .spw-mq-set li::after { display: none; }
 }
 
 /* messages donors left with their gifts, shown word for word.
@@ -3601,6 +3629,56 @@ html.deep-link .reveal { opacity: 1; transform: none; transition: none; }
             <li><img class="spw-lg-tuxedos" src="/images/sponsors/tuxedos.webp" width="333" height="88" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-aqua" src="/images/sponsors/aqua-elgaucho.webp" width="344" height="109" alt="" decoding="async" fetchpriority="low" /></li>
             <li><img class="spw-lg-canlis" src="/images/sponsors/canlis.webp" width="480" height="66" alt="" decoding="async" fetchpriority="low" /></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="spw-tier reveal" role="group" aria-labelledby="spw-paddle">
+        <h2 id="spw-paddle" class="spw-tier-h">Thank You for Raising the Paddle</h2>
+        <div class="spw-mq spw-mq--names">
+          <div class="spw-mq-track">
+            <ul class="spw-mq-set" aria-label="Guests who raised the paddle">
+            <li>Eve &amp; Chap Alvord</li>
+            <li>Diane Emick</li>
+            <li>Vicki Fabr&eacute;</li>
+            <li>Micki Flowers</li>
+            <li>Dana Frank</li>
+            <li>Candace Grisdale</li>
+            <li>Susan Simpson Heydt</li>
+            <li>Duncan Hussey</li>
+            <li>Lucas Hussey</li>
+            <li>Nate Koweda</li>
+            <li>Sandy Lew</li>
+            <li>Marcia McGreevy Lewis</li>
+            <li>Renee Rabb-Martin</li>
+            <li>Muhammad Saad</li>
+            <li>Catherine Shaw</li>
+            <li>Lesa Sroufe</li>
+            <li>Bruce Strothers</li>
+            <li>Mark Tapert</li>
+            <li>Hana Weldegebriel</li>
+            </ul>
+            <ul class="spw-mq-set" aria-hidden="true">
+            <li>Eve &amp; Chap Alvord</li>
+            <li>Diane Emick</li>
+            <li>Vicki Fabr&eacute;</li>
+            <li>Micki Flowers</li>
+            <li>Dana Frank</li>
+            <li>Candace Grisdale</li>
+            <li>Susan Simpson Heydt</li>
+            <li>Duncan Hussey</li>
+            <li>Lucas Hussey</li>
+            <li>Nate Koweda</li>
+            <li>Sandy Lew</li>
+            <li>Marcia McGreevy Lewis</li>
+            <li>Renee Rabb-Martin</li>
+            <li>Muhammad Saad</li>
+            <li>Catherine Shaw</li>
+            <li>Lesa Sroufe</li>
+            <li>Bruce Strothers</li>
+            <li>Mark Tapert</li>
+            <li>Hana Weldegebriel</li>
             </ul>
           </div>
         </div>
