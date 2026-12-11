@@ -187,6 +187,11 @@ main, header, footer { position: relative; z-index: 1; }
 .survey [class*="formaloo__field--rating"] p.MuiTypography-root { color: rgba(190,154,113,0.85) !important; }
 .survey .formaloo__field textarea::placeholder,
 .survey .formaloo__field input::placeholder { color: var(--text-muted) !important; opacity: 1 !important; }
+/* Required-field message. Formaloo's red (#dc091b) is about 3.6:1 on this
+   surface; --error is the same tone /event/guests/ uses and clears 4.5:1. */
+.survey .input-error-text,
+.survey .formaloo__field li:has(.input-error-text),
+.survey .formaloo__field li:has(.input-error-text) svg { color: var(--error) !important; }
 /* Thank-you state, drawn by Formaloo after a guest submits */
 .survey.is-done { min-height: 0; }
 .survey .formaloo__success-page { padding-block: var(--space-8) !important; }
