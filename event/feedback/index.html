@@ -184,6 +184,20 @@ main, header, footer { position: relative; z-index: 1; }
 .survey [class*="formaloo__field--rating"] p.MuiTypography-root { color: rgba(190,154,113,0.85) !important; }
 .survey .formaloo__field textarea::placeholder,
 .survey .formaloo__field input::placeholder { color: var(--text-muted) !important; opacity: 1 !important; }
+/* Thank-you state, drawn by Formaloo after a guest submits */
+.survey.is-done { min-height: 0; }
+.survey .formaloo__success-page { padding-block: var(--space-8) !important; }
+.survey .formaloo__success-page h1,
+.survey .formaloo__success-page h1 * {
+  font-family: var(--font-display) !important; font-weight: 400 !important;
+  font-size: clamp(30px, 4vw, 40px) !important; line-height: 1.1 !important; color: var(--warm-white) !important;
+}
+.survey .formaloo__success-page p,
+.survey .formaloo__success-page p * {
+  font-family: var(--font-body) !important; font-weight: 300 !important;
+  font-size: clamp(19px, 2.1vw, 22px) !important; line-height: 1.55 !important; color: rgba(245,237,224,0.86) !important;
+}
+.survey-note[hidden] { display: none; }
 .survey-note {
   margin-top: var(--space-6); font-family: var(--font-ui); font-size: 14px; line-height: 1.6;
   color: var(--text-muted);
@@ -249,7 +263,7 @@ main, header, footer { position: relative; z-index: 1; }
           <div class="formaloo--root-container" data-form-slug="d8K6lXyS" data-transparent-background="true" data-hide-title="true" data-hide-cover-and-logo="true" data-fill-container-width="true" data-auto-height="true" data-skip-welcome-page="false" style="width:100%;height:auto"></div>
         </div>
         <noscript><p class="survey-note">This survey needs JavaScript. <a href="https://joshua-9022.formaloo.me/xsy6iy">Open the survey on its own page</a>.</p></noscript>
-        <p class="survey-note">If the survey does not appear, <a href="https://joshua-9022.formaloo.me/xsy6iy" rel="noopener">open it on its own page</a>.</p>
+        <p class="survey-note" id="surveyFallback" hidden>If the survey does not appear, <a href="https://joshua-9022.formaloo.me/xsy6iy" rel="noopener">open it on its own page</a>.</p>
       </div>
 
     </div>
@@ -314,6 +328,27 @@ main, header, footer { position: relative; z-index: 1; }
       nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
     }
   });
+})();
+
+/* Survey embed helpers.
+   1. The plain-text fallback link shows only if Formaloo has not drawn the form after six seconds.
+   2. After a guest submits, Formaloo swaps the long form for a short thank-you. Bring it into view,
+      otherwise the guest is left looking at the footer. */
+(function () {
+  var survey = document.getElementById('survey');
+  var note = document.getElementById('surveyFallback');
+  if (!survey || !note) return;
+  var seenForm = false, done = false;
+  var check = function () {
+    if (!seenForm && survey.querySelector('.formaloo__field')) { seenForm = true; note.hidden = true; }
+    if (!done && survey.querySelector('.formaloo__success-page')) {
+      done = true; note.hidden = true; survey.classList.add('is-done');
+      (survey.closest('.panel') || survey).scrollIntoView({ block: 'start' });
+    }
+  };
+  if ('MutationObserver' in window) new MutationObserver(check).observe(survey, { childList: true, subtree: true });
+  check();
+  setTimeout(function () { if (!seenForm && !done) note.hidden = false; }, 6000);
 })();
 </script>
 </body>
