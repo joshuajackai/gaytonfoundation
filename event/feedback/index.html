@@ -157,6 +157,9 @@ main, header, footer { position: relative; z-index: 1; }
 .survey .formaloo--root-container { width: 100%; height: auto; }
 .survey .MuiContainer-root { padding: 0 !important; max-width: none !important; }
 .survey .formaloo__form-container { padding: 0 !important; }
+/* Below 600px Formaloo swaps the container for a plain box with 28px of padding,
+   which pushed the fifth star onto a second row at 320px. */
+.survey *:has(> .formaloo__form-container) { padding: 0 !important; }
 .survey .formaloo__field label.MuiInputLabel-root span {
   font-family: var(--font-body) !important; font-size: clamp(21px, 2.4vw, 24px) !important;
   font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: 0.005em !important;
