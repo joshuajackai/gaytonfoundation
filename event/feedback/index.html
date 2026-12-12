@@ -201,12 +201,15 @@ main, header, footer { position: relative; z-index: 1; }
 .survey .formaloo__field li:has(.input-error-text),
 .survey .formaloo__field li:has(.input-error-text) svg { color: var(--error) !important; }
 /* Thank-you state, drawn by Formaloo after a guest submits */
-/* Phones: Formaloo leaves 115px under each question for a fixed footer its embed does not use,
-   and prints keyboard shortcut letters (A, B, C) on the options. Neither helps on a touch screen. */
-@media (max-width: 600px) {
+/* Phones and tablets: below 900px Formaloo switches to its touch layout. It leaves 115px under each
+   question for a fixed footer its embed does not use, stretches Continue across the whole panel, and
+   prints keyboard shortcut letters (A, B, C) on the options. None of that helps on a touch screen. */
+@media (max-width: 899.98px) {
   .survey *:has(> .formaloo__field) { margin-bottom: 20px !important; }
+  .survey .formaloo__continue-button,
+  .survey .formaloo__submit-button { max-width: 340px !important; }
 }
-@media (hover: none), (max-width: 600px) {
+@media (hover: none), (max-width: 899.98px) {
   .survey .formaloo__field .MuiButton-root span.MuiBox-root { display: none !important; }
 }
 .survey.is-done { min-height: 0; }
