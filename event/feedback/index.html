@@ -153,7 +153,7 @@ main, header, footer { position: relative; z-index: 1; }
    Colours come from the "CWGF Event Dark" theme in Formaloo, which carries the
    same tokens as this page. Type, spacing, the submit button and the contrast
    fixes are set here. Formaloo ships its own inline styles, hence !important. */
-.survey { min-height: 420px; }
+.survey { min-height: 300px; }
 .survey .formaloo--root-container { width: 100%; height: auto; }
 .survey .MuiContainer-root { padding: 0 !important; max-width: none !important; }
 .survey .formaloo__form-container { padding: 0 !important; }
@@ -167,7 +167,11 @@ main, header, footer { position: relative; z-index: 1; }
 }
 .survey .formaloo__field .MuiTextField-root { max-width: 100% !important; }
 .survey .formaloo__field .MuiButton-root { max-width: 100% !important; }
-/* Submit: same Molten Sheen as .btn-primary on /event */
+/* One question at a time: Formaloo pads each step by 88px top and bottom. */
+.survey .formaloo__form-container > form > div { padding: 28px 2px 8px !important; }
+/* Continue, Start and Submit: same Molten Sheen as .btn-primary on /event */
+.survey .formaloo__continue-button,
+.survey .formaloo__start-button,
 .survey .formaloo__submit-button {
   font-family: var(--font-ui) !important; font-weight: 400 !important; font-size: 12px !important;
   letter-spacing: 0.18em !important; text-transform: uppercase !important; line-height: 1.4 !important;
@@ -177,9 +181,13 @@ main, header, footer { position: relative; z-index: 1; }
   color: #fdf9f1 !important;
   box-shadow: 0 2px 4px rgba(20,9,3,0.5), 0 12px 28px -4px rgba(20,9,3,0.6), 0 8px 22px rgba(154,60,9,0.28) !important;
 }
+.survey .formaloo__continue-button *,
+.survey .formaloo__start-button *,
 .survey .formaloo__submit-button * {
   font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important;
 }
+.survey .formaloo__continue-button:focus-visible,
+.survey .formaloo__start-button:focus-visible,
 .survey .formaloo__submit-button:focus-visible { outline: 2px solid var(--warm-white); outline-offset: 3px; }
 /* Contrast: Formaloo draws empty stars at 20% and their numbers at 32% of the
    answer colour, which is too faint on --base. */
@@ -268,7 +276,7 @@ main, header, footer { position: relative; z-index: 1; }
 
       <div class="panel">
         <div class="survey" id="survey">
-          <div class="formaloo--root-container" data-form-slug="d8K6lXyS" data-transparent-background="true" data-hide-title="true" data-hide-cover-and-logo="true" data-fill-container-width="true" data-auto-height="true" data-skip-welcome-page="false" style="width:100%;height:auto"></div>
+          <div class="formaloo--root-container" data-form-slug="d8K6lXyS" data-transparent-background="true" data-hide-title="true" data-hide-cover-and-logo="true" data-fill-container-width="true" data-auto-height="true" data-skip-welcome-page="true" style="width:100%;height:auto"></div>
         </div>
         <noscript><p class="survey-note">This survey needs JavaScript. <a href="https://joshua-9022.formaloo.me/xsy6iy">Open the survey on its own page</a>.</p></noscript>
         <p class="survey-note" id="surveyFallback" hidden>If the survey does not appear, <a href="https://joshua-9022.formaloo.me/xsy6iy" rel="noopener">open it on its own page</a>.</p>
@@ -340,18 +348,30 @@ main, header, footer { position: relative; z-index: 1; }
 
 /* Survey embed helpers.
    1. The plain-text fallback link shows only if Formaloo has not drawn the form after six seconds.
-   2. After a guest submits, Formaloo swaps the long form for a short thank-you. Bring it into view,
-      otherwise the guest is left looking at the footer. */
+   2. The form shows one question at a time. A long step (ten tick boxes) can leave the guest
+      scrolled past the top of the panel when a short step replaces it, so bring the panel back
+      into view whenever the question changes and its top is off screen.
+   3. After a guest submits, Formaloo swaps the form for a short thank-you. Bring it into view too. */
 (function () {
   var survey = document.getElementById('survey');
   var note = document.getElementById('surveyFallback');
   if (!survey || !note) return;
-  var seenForm = false, done = false;
+  var seenForm = false, done = false, lastQuestion = null;
+  var panel = survey.closest('.panel') || survey;
   var check = function () {
-    if (!seenForm && survey.querySelector('.formaloo__field')) { seenForm = true; note.hidden = true; }
+    var field = survey.querySelector('.formaloo__field');
+    if (!seenForm && field) { seenForm = true; note.hidden = true; }
+    if (field) {
+      var label = field.querySelector('label');
+      var question = label ? label.textContent : '';
+      if (lastQuestion !== null && question !== lastQuestion && panel.getBoundingClientRect().top < 0) {
+        panel.scrollIntoView({ block: 'start' });
+      }
+      lastQuestion = question;
+    }
     if (!done && survey.querySelector('.formaloo__success-page')) {
       done = true; note.hidden = true; survey.classList.add('is-done');
-      (survey.closest('.panel') || survey).scrollIntoView({ block: 'start' });
+      if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' });
     }
   };
   if ('MutationObserver' in window) new MutationObserver(check).observe(survey, { childList: true, subtree: true });
