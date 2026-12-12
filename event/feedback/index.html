@@ -201,6 +201,14 @@ main, header, footer { position: relative; z-index: 1; }
 .survey .formaloo__field li:has(.input-error-text),
 .survey .formaloo__field li:has(.input-error-text) svg { color: var(--error) !important; }
 /* Thank-you state, drawn by Formaloo after a guest submits */
+/* Phones: Formaloo leaves 115px under each question for a fixed footer its embed does not use,
+   and prints keyboard shortcut letters (A, B, C) on the options. Neither helps on a touch screen. */
+@media (max-width: 600px) {
+  .survey *:has(> .formaloo__field) { margin-bottom: 20px !important; }
+}
+@media (hover: none), (max-width: 600px) {
+  .survey .formaloo__field .MuiButton-root span.MuiBox-root { display: none !important; }
+}
 .survey.is-done { min-height: 0; }
 .survey .formaloo__success-page { padding-block: var(--space-8) !important; }
 .survey .formaloo__success-page h1,
